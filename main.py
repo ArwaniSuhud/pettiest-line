@@ -12,6 +12,10 @@ LINE = (
     "already turned off, then asked me to rate the experience."
 )
 
+# The gate allows 1 to 140 characters; the line is 124, the file 125
+# with its trailing newline. Fail loudly rather than submit an invalid line.
+assert 1 <= len(LINE) <= 140, "entry line must be 1-140 characters"
+
 OUTPUT_DIR = "/output"
 OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
 
